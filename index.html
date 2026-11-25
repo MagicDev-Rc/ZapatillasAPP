@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShoesHub — Tu tienda de zapatillas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <span class="logo-icon">👟</span>
+      <span class="brand-name">ShoesHub</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#home">Inicio</a>
+      <a href="#products">Productos</a>
+      <a href="#categories">Categorías</a>
+      <a href="#contact">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar zapatillas..." />
+        <span class="search-icon">🔍</span>
+      </div>
+      <button class="cart-btn" id="cartBtn">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-badge">Nueva Colección 2026</span>
+      <h1>Encuentra tu <br/><span class="highlight">estilo perfecto</span></h1>
+      <p>Zapatillas de alta calidad para cada ocasión. Deporte, casual y urbano en un solo lugar.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToProducts()">Ver Colección</button>
+        <button class="btn-secondary" onclick="scrollToContact()">Contáctanos</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>+500</strong><span>Modelos</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>98%</strong><span>Satisfacción</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>24h</strong><span>Envío rápido</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shoe-card-hero">
+        <div class="shoe-icon-big">👟</div>
+        <div class="shoe-glow"></div>
+        <div class="floating-badge badge-1">🔥 Más vendido</div>
+        <div class="floating-badge badge-2">⭐ 4.9</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <h2 class="section-title">Categorías</h2>
+      <p class="section-subtitle">Encuentra lo que buscas</p>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="filterCategory('Running')">
+          <span class="cat-icon">🏃</span>
+          <h3>Running</h3>
+          <p>Para corredores</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('Casual')">
+          <span class="cat-icon">🧢</span>
+          <h3>Casual</h3>
+          <p>Estilo urbano</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('Basketball')">
+          <span class="cat-icon">🏀</span>
+          <h3>Basketball</h3>
+          <p>Cancha y calle</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('Training')">
+          <span class="cat-icon">🏋️</span>
+          <h3>Training</h3>
+          <p>Gym & fitness</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('Skate')">
+          <span class="cat-icon">🛹</span>
+          <h3>Skate</h3>
+          <p>Estilo extremo</p>
+        </div>
+        <div class="cat-card active" onclick="filterCategory('all')">
+          <span class="cat-icon">✨</span>
+          <h3>Todos</h3>
+          <p>Ver todo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="container">
+      <h2 class="section-title">Nuestros Productos</h2>
+      <p class="section-subtitle">Calidad y estilo en cada paso</p>
+
+      <div class="filter-bar">
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="default">Ordenar por</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="name">Nombre A-Z</option>
+        </select>
+        <span id="resultsCount" class="results-count">Mostrando 12 productos</span>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Productos generados por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🚚</span>
+          <h3>Envío Gratis</h3>
+          <p>En compras mayores a S/ 200</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">↩️</span>
+          <h3>Devoluciones</h3>
+          <p>30 días sin preguntas</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🔒</span>
+          <h3>Pago Seguro</h3>
+          <p>Encriptación SSL de extremo</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🎧</span>
+          <h3>Soporte 24/7</h3>
+          <p>Siempre disponibles para ti</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contáctanos</h2>
+      <p class="section-subtitle">Estamos aquí para ayudarte</p>
+      <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Tu nombre" required id="nameInput"/>
+          <input type="email" placeholder="Tu correo" required id="emailInput"/>
+        </div>
+        <input type="text" placeholder="Asunto" id="subjectInput"/>
+        <textarea placeholder="Escribe tu mensaje..." rows="5" required id="msgInput"></textarea>
+        <button type="submit" class="btn-primary">Enviar Mensaje 📨</button>
+      </form>
+      <div id="contactSuccess" class="contact-success" style="display:none;">
+        ✅ ¡Mensaje enviado! Te respondemos en menos de 24 horas.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-icon">👟</span>
+        <span class="brand-name">ShoesHub</span>
+        <p>Tu destino para las mejores zapatillas. Moda, deporte y estilo en un solo lugar.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Tienda</h4>
+        <a href="#products">Productos</a>
+        <a href="#categories">Categorías</a>
+        <a href="#">Ofertas</a>
+        <a href="#">Novedades</a>
+      </div>
+      <div class="footer-links">
+        <h4>Empresa</h4>
+        <a href="#">Sobre nosotros</a>
+        <a href="#">Blog</a>
+        <a href="#">Trabaja con nosotros</a>
+        <a href="#contact">Contacto</a>
+      </div>
+      <div class="footer-links">
+        <h4>Ayuda</h4>
+        <a href="#">Guía de tallas</a>
+        <a href="#">Política de envío</a>
+        <a href="#">Devoluciones</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ShoesHub. Todos los derechos reservados.</p>
+      <div class="social-links">
+        <span>📘</span><span>📸</span><span>🐦</span><span>▶️</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 Mi Carrito</h2>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Tu carrito está vacío 😢</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">S/ 0.00</strong>
+      </div>
+      <button class="btn-primary full-width" onclick="checkout()">Finalizar Compra</button>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
